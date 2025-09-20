@@ -1,0 +1,19 @@
+/* Styles du formulaire établissement */
+.form-grid { display: grid; gap: 12px; margin-top: 12px; }
+.form-row { display: grid; gap: 6px; }
+.form-row.cols-2 { grid-template-columns: 1fr 1fr; gap: 12px; }
+.form-row label { font-size: 13px; color: var(--color-muted); }
+.form-row input, .form-row textarea, .form-row select {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: var(--color-text);
+  border-radius: 8px; padding: 10px 12px;
+}
+.form-row input:focus, .form-row textarea:focus, .form-row select:focus {
+  outline: none; border-color: rgba(59,130,246,0.6);
+  box-shadow: 0 0 0 2px rgba(59,130,246,0.25);
+}
+.form-actions { display: flex; gap: 8px; margin-top: 8px; }
+.btn { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); color: var(--color-text); padding: 8px 12px; border-radius: 8px; cursor: pointer; }
+.btn.primary { background: rgba(59,130,246,0.2); border-color: rgba(59,130,246,0.6); }
+.btn:hover { filter: brightness(1.05); }

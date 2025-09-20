@@ -1,0 +1,29 @@
+<div class="page-surface">
+  <h1>Horaires Établissement</h1>
+  <p class="muted">Sélectionnez les jours d'ouverture et ajoutez des créneaux horaires.</p>
+
+  <form id="form-horaires" class="schedule">
+    <div class="days">
+      <label><input type="checkbox" name="jours" value="Lundi" /> Lundi</label>
+      <label><input type="checkbox" name="jours" value="Mardi" /> Mardi</label>
+      <label><input type="checkbox" name="jours" value="Mercredi" /> Mercredi</label>
+      <label><input type="checkbox" name="jours" value="Jeudi" /> Jeudi</label>
+      <label><input type="checkbox" name="jours" value="Vendredi" /> Vendredi</label>
+      <label><input type="checkbox" name="jours" value="Samedi" /> Samedi</label>
+      <label><input type="checkbox" name="jours" value="Dimanche" /> Dimanche</label>
+    </div>
+
+    <div class="slots-section">
+      <h3>Créneaux</h3>
+      <div id="slots"></div>
+      <button type="button" id="btn-add-slot" class="btn">Ajouter un créneau</button>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn primary">Enregistrer</button>
+      <button type="button" id="btn-reset" class="btn">Réinitialiser</button>
+    </div>
+  </form>
+
+  <div id="save-status" class="muted" aria-live="polite"></div>
+</div>

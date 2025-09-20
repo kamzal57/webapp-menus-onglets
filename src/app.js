@@ -27,8 +27,54 @@ function h(tag, props = {}, ...children) {
   return el;
 }
 
+function applyTheme(theme) {
+  const root = document.documentElement;
+  root.setAttribute('data-theme', theme);
+}
+
+function loadTheme() {
+  const saved = localStorage.getItem('app:theme');
+  return saved || 'dark';
+}
+
+function toggleTheme() {
+  const current = document.documentElement.getAttribute('data-theme') || 'dark';
+  const next = current === 'light' ? 'dark' : 'light';
+  applyTheme(next);
+  localStorage.setItem('app:theme', next);
+}
+
 function renderTopbar() {
-  return h('div', { class: 'app-topbar' }, h('div', { class: 'app-title' }, 'WebApp - Menus & Onglets'));
+  return h(
+    'div',
+    { class: 'app-topbar' },
+    h('div', { class: 'app-title' }, 'WebApp - Menus & Onglets'),
+    h('div', { class: 'spacer' }),
+    h('button', { class: 'theme-toggle', onClick: toggleTheme }, 'Thème')
+  );
+}
+
+function getMenuLabel(idx) {
+  if (idx === 10) return 'Paramètres';
+  if (idx === 2) return 'Emploi du temps';
+  if (idx === 3) return 'Classes/Élèves';
+  return `Menu ${pad2(idx)}`;
+}
+
+function getTabLabel(menuIdx, subIdx) {
+  if (menuIdx === 10) {
+    if (subIdx === 1) return "Informations Établissement";
+    if (subIdx === 2) return "Horaires Établissement";
+    if (subIdx === 10) return "Données";
+  }
+  if (menuIdx === 2) {
+    if (subIdx === 1) return 'Edt';
+  }
+  if (menuIdx === 3) {
+    if (subIdx === 1) return 'Listes élèves';
+    if (subIdx === 2) return 'Plan de classe';
+  }
+  return `Sous-menu ${pad2(subIdx)}`;
 }
 
 function renderSidebar() {
@@ -41,7 +87,7 @@ function renderSidebar() {
         class: `menu-btn ${state.activeMenu === idx ? 'active' : ''}`,
         onClick: () => onSelectMenu(idx),
       },
-      `Menu ${pad2(idx)}`
+      getMenuLabel(idx)
     );
     items.push(btn);
   }
@@ -58,7 +104,7 @@ function renderTabs() {
         class: `tab-btn ${state.activeSub === sub ? 'active' : ''}`,
         onClick: () => onSelectSub(sub),
       },
-      `Sous-menu ${pad2(sub)}`
+      getTabLabel(state.activeMenu, sub)
     );
     tabs.push(btn);
   }
@@ -171,5 +217,7 @@ function mountApp(preserveTop = false) {
 }
 
 window.addEventListener('DOMContentLoaded', () => {
+  // Initialiser le thème
+  applyTheme(loadTheme());
   mountApp();
 });

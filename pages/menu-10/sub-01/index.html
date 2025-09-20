@@ -1,0 +1,50 @@
+<div class="page-surface">
+  <h1>Informations Établissement</h1>
+  <p class="muted">Renseignez les informations de l'établissement puis enregistrez.</p>
+
+  <form id="form-etab" class="form-grid">
+    <div class="form-row">
+      <label for="etab-nom">Nom de l'établissement</label>
+      <input id="etab-nom" name="nom" type="text" placeholder="Ex: Clinique du Parc" required />
+    </div>
+
+    <div class="form-row">
+      <label for="etab-adresse">Adresse</label>
+      <input id="etab-adresse" name="adresse" type="text" placeholder="N° et rue" />
+    </div>
+
+    <div class="form-row cols-2">
+      <div>
+        <label for="etab-cp">Code Postal</label>
+        <input id="etab-cp" name="cp" type="text" inputmode="numeric" pattern="\\d{4,6}" />
+      </div>
+      <div>
+        <label for="etab-ville">Ville</label>
+        <input id="etab-ville" name="ville" type="text" />
+      </div>
+    </div>
+
+    <div class="form-row cols-2">
+      <div>
+        <label for="etab-tel">Téléphone</label>
+        <input id="etab-tel" name="telephone" type="tel" placeholder="01 23 45 67 89" />
+      </div>
+      <div>
+        <label for="etab-email">Email</label>
+        <input id="etab-email" name="email" type="email" placeholder="contact@exemple.com" />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <label for="etab-desc">Description</label>
+      <textarea id="etab-desc" name="description" rows="4" placeholder="Courte description de l'établissement"></textarea>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn primary">Enregistrer</button>
+      <button type="button" id="btn-reset" class="btn">Réinitialiser</button>
+    </div>
+  </form>
+
+  <div id="save-status" class="muted" aria-live="polite"></div>
+</div>

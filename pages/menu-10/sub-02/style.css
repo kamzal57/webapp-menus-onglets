@@ -1,0 +1,13 @@
+/* Styles horaires */
+.schedule { display: grid; gap: 16px; margin-top: 12px; }
+.days { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.days label { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; padding: 8px 10px; display: flex; gap: 8px; align-items: center; }
+.slots-section h3 { margin: 6px 0; }
+#slots { display: grid; gap: 8px; }
+.slot { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: center; }
+.slot input[type="time"] { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); color: var(--color-text); border-radius: 8px; padding: 8px 10px; }
+.slot .btn-del { background: rgba(255,0,0,0.15); border: 1px solid rgba(255,0,0,0.35); color: #fff; border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+.form-actions { display: flex; gap: 8px; }
+.btn { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); color: var(--color-text); padding: 8px 12px; border-radius: 8px; cursor: pointer; }
+.btn.primary { background: rgba(59,130,246,0.2); border-color: rgba(59,130,246,0.6); }
+.btn:hover { filter: brightness(1.05); }

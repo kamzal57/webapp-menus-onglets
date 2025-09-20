@@ -1,0 +1,127 @@
+<div class="page-surface">
+  <h1>Données</h1>
+  <p class="muted">Sélectionnez un jeu de données à afficher.</p>
+
+  <div class="toolbar">
+    <label for="dataset-select">Jeu de données:</label>
+    <select id="dataset-select">
+      <option value="eleves">Élèves</option>
+      <option value="competences">Référentiel de compétences</option>
+      <option value="niveaux">Niveau Acquisition de compétences</option>
+      <option value="periodes">Périodes</option>
+      <option value="creneaux">Jours et heures d'ouverture</option>
+    </select>
+    <input id="search" type="search" placeholder="Rechercher…" />
+    <button id="btn-save" class="btn primary" type="button">Enregistrer</button>
+    <label class="btn" for="file-input">Importer CSV/Excel</label>
+    <input id="file-input" type="file" accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel" style="display:none" />
+    <button id="btn-export" class="btn" type="button">Exporter CSV</button>
+    <button id="btn-add-row" class="btn" type="button">Ajouter ligne</button>
+    <span class="spacer"></span>
+    <button id="btn-history" class="btn" type="button" title="Historique des données">⏱ Historique</button>
+  </div>
+
+  <div class="table-wrap">
+    <table id="data-table">
+      <thead></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <div class="pagination">
+    <button id="prev" class="btn" type="button">Précédent</button>
+    <span id="page-info" class="muted"></span>
+    <button id="next" class="btn" type="button">Suivant</button>
+  </div>
+  
+  <!-- Modal d'import CSV/Excel -->
+  <div id="import-modal" style="display:none">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Importer des données</h3>
+        <button id="close-modal" class="btn-close" type="button">×</button>
+      </div>
+      <div class="modal-body">
+        <div id="import-step-1" class="import-step">
+          <h4>Étape 1 : Type de données</h4>
+          <label for="import-dataset-select">Type de données à importer :</label>
+          <select id="import-dataset-select">
+            <option value="eleves">Élèves</option>
+            <option value="competences">Référentiel de compétences</option>
+            <option value="niveaux">Niveau Acquisition de compétences</option>
+            <option value="periodes">Périodes</option>
+            <option value="creneaux">Jours et heures d'ouverture</option>
+          </select>
+          <div style="display:flex; gap:8px; align-items:center; margin-top:8px;">
+            <label for="profile-select">Profil de mapping :</label>
+            <select id="profile-select"><option value="">— Aucun —</option></select>
+            <input id="profile-name" type="text" placeholder="Nom du profil" style="flex:1; min-width:160px;" />
+            <button id="save-profile" class="btn" type="button">Enregistrer profil</button>
+          </div>
+          <div class="expected-headers">
+            <h5>En-têtes attendues</h5>
+            <div id="expected-headers-list"></div>
+          </div>
+          <button id="next-step" class="btn primary" type="button">Suivant</button>
+        </div>
+        
+        <div id="import-step-2" class="import-step" style="display:none">
+          <h4>Étape 2 : Correspondance des colonnes</h4>
+          <p class="muted">Associez chaque champ attendu à une colonne de votre fichier.</p>
+          <div style="margin-bottom:8px; display:flex; gap:8px; align-items:center;">
+            <button id="add-mapping-field" class="btn" type="button">Ajouter un champ</button>
+            <span class="muted" style="font-size:0.9em;">Vous pouvez ajouter, ignorer ou supprimer des champs pour adapter n'importe quel CSV.</span>
+          </div>
+          <div id="column-mapping"></div>
+          <div class="import-actions">
+            <button id="prev-step" class="btn" type="button">Précédent</button>
+            <button id="confirm-import" class="btn primary" type="button">Aperçu</button>
+          </div>
+        </div>
+
+        <div id="import-step-3" class="import-step" style="display:none">
+          <h4>Étape 3 : Aperçu</h4>
+          <div id="import-warnings" class="alert" style="display:none"></div>
+          <div id="preview-table-wrap">
+            <table id="preview-table">
+              <thead></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="import-actions">
+            <button id="back-to-mapping" class="btn" type="button">Retour</button>
+            <button id="final-import" class="btn primary" type="button">Confirmer l'import</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal d'historique -->
+  <div id="history-modal" style="display:none">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Historique des données</h3>
+        <button id="close-history" class="btn-close" type="button">×</button>
+      </div>
+      <div class="modal-body">
+        <div style="display:flex; justify-content: flex-end; gap:8px; margin-bottom:8px;">
+          <button id="clear-history" class="btn" type="button">Supprimer définitivement l'historique</button>
+        </div>
+        <div class="table-wrap">
+          <table id="history-table">
+            <thead>
+              <tr>
+                <th>Date/Heure</th>
+                <th>Type</th>
+                <th>Jeu</th>
+                <th>Détails</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

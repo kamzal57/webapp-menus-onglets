@@ -1,0 +1,69 @@
+/* Styles table de données */
+.toolbar { display: flex; align-items: center; gap: 8px; margin: 12px 0; flex-wrap: wrap; }
+select, input[type="search"] { background: rgba(255,255,255,0.06); color: var(--color-text); border: 1px solid rgba(255,255,255,0.12); padding: 8px 10px; border-radius: 10px; }
+.table-wrap { overflow: auto; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; }
+table { width: 100%; border-collapse: collapse; }
+thead th { position: sticky; top: 0; background: rgba(255,255,255,0.06); text-align: left; padding: 10px; font-weight: 600; border-bottom: 1px solid rgba(255,255,255,0.12); cursor: pointer; user-select: none; transition: background 150ms ease; }
+thead th:hover { background: rgba(255,255,255,0.08); }
+thead th.sorted-asc::after { content: " ↑"; opacity: 0.7; }
+thead th.sorted-desc::after { content: " ↓"; opacity: 0.7; }
+tbody td { padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,0.08); position: relative; }
+tbody td.editable { cursor: text; }
+tbody td.editable:hover { background: rgba(255,255,255,0.04); }
+tbody td input { background: transparent; border: none; color: var(--color-text); padding: 0; margin: 0; width: 100%; }
+tbody td input:focus { outline: 1px solid var(--color-accent); border-radius: 4px; padding: 4px; }
+tbody tr:nth-child(even) { background: rgba(255,255,255,0.03); }
+tbody tr:hover { background: rgba(255,255,255,0.05); }
+.btn-delete { background: rgba(255,0,0,0.15); border: 1px solid rgba(255,0,0,0.35); color: #fff; border-radius: 6px; padding: 4px 8px; cursor: pointer; font-size: 12px; }
+.pagination { display: flex; gap: 10px; align-items: center; justify-content: flex-end; margin-top: 10px; }
+.toolbar .spacer { flex: 1; }
+
+/* Symbole de niveau: rendu SVG + select */
+.symbole-container { display: flex; align-items: center; gap: 8px; }
+.shape-preview { display: inline-block; width: 28px; height: 28px; box-shadow: 0 2px 4px rgba(0,0,0,0.25); }
+/* Selecteur de symbole: neutre, sans fond coloré */
+.symbol-select { 
+  background: rgba(255,255,255,0.06); 
+  color: var(--color-text); 
+  border: 1px solid rgba(255,255,255,0.12); 
+  border-radius: 8px; 
+  padding: 4px 6px;
+  width: auto;
+}
+/* Les options gardent un fond système neutre */
+.symbol-select option { background: #222; color: #eee; }
+
+/* Modal import - harmonisé avec le thème (fond opaque) */
+#import-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: none; z-index: 2000; backdrop-filter: blur(2px); }
+#import-modal .modal-content { background: var(--color-surface); color: var(--color-text); width: 92%; max-width: 980px; margin: 6vh auto; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-2); border: 1px solid var(--color-border); max-height: 90vh; display: flex; flex-direction: column; }
+#import-modal .modal-header { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; background: linear-gradient(135deg, var(--color-accent), var(--color-accent-2)); color: #fff; }
+#import-modal .btn-close { background: transparent; border: none; color: #fff; font-size: 24px; cursor: pointer; }
+#import-modal .modal-body { padding: 18px 20px; background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.015)); overflow-y: auto; flex: 1; min-height: 0; }
+#import-modal #profile-name { background: rgba(255,255,255,0.06); color: var(--color-text); border: 1px solid rgba(255,255,255,0.12); padding: 6px 8px; border-radius: 8px; }
+#import-modal .expected-headers { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; padding: 10px; margin: 10px 0; }
+#import-modal .header-tag { display: inline-block; background: var(--color-accent); color: #fff; padding: 4px 8px; border-radius: 999px; margin: 4px; font-size: 12px; }
+#import-modal .header-tag .required-badge { background: #ff7675; color: #fff; border-radius: 999px; padding: 2px 6px; margin-left: 6px; font-size: 10px; }
+#import-modal .column-mapping-row { display: flex; gap: 10px; align-items: center; padding: 8px; background: rgba(255,255,255,0.04); border-radius: 8px; margin-bottom: 8px; }
+#import-modal .column-mapping-row label { flex: 1; }
+#import-modal .column-mapping-row select { flex: 1; }
+#import-modal .import-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; }
+#preview-table-wrap { max-height: 60vh; overflow-y: auto; border: 1px solid var(--color-border); border-radius: 8px; }
+#preview-table { width: 100%; border-collapse: collapse; background: transparent; }
+#preview-table th, #preview-table td { padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,0.12); }
+#preview-table thead th { position: sticky; top: 0; background: rgba(0,0,0,0.3); backdrop-filter: blur(2px); }
+
+/* Modal historique - même style que l'import */
+#history-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: none; z-index: 2000; backdrop-filter: blur(2px); }
+#history-modal .modal-content { background: var(--color-surface); color: var(--color-text); width: 92%; max-width: 900px; margin: 6vh auto; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-2); border: 1px solid var(--color-border); max-height: 80vh; display: flex; flex-direction: column; }
+#history-modal .modal-header { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; background: linear-gradient(135deg, var(--color-accent), var(--color-accent-2)); color: #fff; }
+#history-modal .btn-close { background: transparent; border: none; color: #fff; font-size: 24px; cursor: pointer; }
+#history-modal .modal-body { padding: 18px 20px; background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.015)); overflow-y: auto; flex: 1; min-height: 0; }
+
+/* Avertissements import */
+.alert { background: rgba(255, 200, 0, 0.15); border: 1px solid rgba(255, 200, 0, 0.35); color: #ffd666; padding: 8px 10px; border-radius: 8px; margin: 8px 0; }
+.error-cell { background: rgba(255,0,0,0.15) !important; }
+.warn-cell { background: rgba(255,165,0,0.15) !important; }
+
+/* Gestion mapping champs */
+.column-mapping-row .field-actions { display: flex; gap: 6px; }
+.column-mapping-row .btn-mini { font-size: 12px; padding: 2px 6px; border-radius: 6px; }
