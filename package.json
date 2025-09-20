@@ -1,0 +1,13 @@
+{  
+  "name": "webapp-menu-onglets",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "http-server . -p 8080 -c-1",
+    "gen": "node scripts/gen-pages.mjs"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}
